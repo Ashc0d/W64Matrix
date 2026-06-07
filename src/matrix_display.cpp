@@ -69,8 +69,26 @@ static const uint8_t *findGlyph(char c) {
 }
 
 static void initOutputPin(uint pin) {
+  // GPIO INITIALIZATION HARDENING (Option 2):
+  // When matrix power and Pico W power are applied simultaneously, GPIO hardware
+  // can be in an unstable state. This function initializes each GPIO with settling
+  // delays to ensure the hardware is fully ready before use.
+  
+  // Initialize the GPIO pin and configure as output
   gpio_init(pin);
+  
+  // SETTLING DELAY #1: Allow GPIO hardware to stabilize after init
+  // Without this delay, the next GPIO operation may fail if hardware isn't ready
+  delayMicroseconds(100);
+  
+  // Set pin direction to output
   gpio_set_dir(pin, GPIO_OUT);
+  
+  // SETTLING DELAY #2: Ensure GPIO direction change is complete before setting value
+  // This prevents race conditions where the pin value is set before direction is applied
+  delayMicroseconds(100);
+  
+  // Set pin to LOW (0) to establish a known initial state
   gpio_put(pin, 0);
 }
 
