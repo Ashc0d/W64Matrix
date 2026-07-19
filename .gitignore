@@ -2,3 +2,5 @@
 Clock_Sync_Test/wifi_config.h
 Pico_SDK_Wifi_Server_Test/build/
 Pico_SDK_Wifi_Server_Test/wifi_config.h
+secrets.h
+tests/

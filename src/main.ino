@@ -1,15 +1,13 @@
 #include "matrix_display.h"
 #include "clock_sync.h"
+#include "secrets.h"
 
-const Region CLOCK_REGION = {0, 0, 36, 9};
+const Region CLOCK_REGION = {0, 0, 32, 9};
 const Region STATUS_REGION = {0, 12, 64, 9};
-const Region SYNC_REGION = {0, 31, 64, 9};
+const Region SYNC_REGION = {34, 0, 64, 9};
 const Region TEXT_REGION = {0, 52, 64, 11};
 
 char clockText[6] = "00:00";
-
-const char *WIFI_SSID = "";
-const char *WIFI_PASSWORD = "";
 
 void updateClockText() {
   clockSyncFormatTime(clockText, sizeof(clockText));

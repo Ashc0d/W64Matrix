@@ -210,10 +210,10 @@ const char *clockSyncStatusText() {
   switch (g_status) {
     case CLOCK_SYNC_IDLE: return "BOOT";
     case CLOCK_SYNC_WIFI_CONNECTING: return "WIFI";
-    case CLOCK_SYNC_WIFI_FAILED: return "WIFI ERR";
+    case CLOCK_SYNC_WIFI_FAILED: return "WIFIERR";
     case CLOCK_SYNC_NTP_WAITING: return "NTP";
-    case CLOCK_SYNC_NTP_FAILED: return "NTP ERR";
-    case CLOCK_SYNC_SYNCED: return "TIME OK";
+    case CLOCK_SYNC_NTP_FAILED: return "NTPERR";
+    case CLOCK_SYNC_SYNCED: return "CLKOK";
     default: return "UNKNOWN";
   }
 }

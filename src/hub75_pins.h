@@ -1,30 +1,61 @@
+// ============================================================================
+// HUB75 MATRIX PIN CONFIGURATION - WAVESHARE RGB-MATRIX-P-64x64
+// ============================================================================
+// IMPORTANT: Pin assignments MUST match the Waveshare manufacturer's documentation.
+// Using incorrect pins will cause the matrix to not display properly or fail silently.
+// See: https://www.waveshare.com/wiki/RGB-Matrix-P-64x64
+// ============================================================================
+
 #ifndef HUB75_PINS_H
 #define HUB75_PINS_H
 
-// RP2040Matrix V2 layout
-// R1=GP6, G1=GP7, B1=GP8, R2=GP9, G2=GP10, B2=GP11
-// A=GP18, B=GP19, C=GP20, D=GP21, E=GP22
-// LAT=GP26, OE=GP27, CLK=GP28
+// ============================================================================
+// PICO W PIN ASSIGNMENTS (from Waveshare RGB-Matrix-P-64x64 documentation)
+// ============================================================================
+// These pin assignments are specific to the Waveshare configuration.
+// Using different pins requires updating this file according to your wiring.
 
-#define HUB75_A 18
-#define HUB75_B 19
-#define HUB75_C 20
-#define HUB75_D 21
-#define HUB75_E 22
+// Row Address Pins (multiplexer selection: selects which row pair is active)
+#define HUB75_A   6   // Row address bit 0
+#define HUB75_B   7   // Row address bit 1
+#define HUB75_C   8   // Row address bit 2
+#define HUB75_D   9   // Row address bit 3
+#define HUB75_E   10  // Row address bit 4
 
-#define HUB75_CLK 28
-#define HUB75_LAT 26
-#define HUB75_OE  27
+// Control Pins
+#define HUB75_CLK 11  // Clock - shifts data into shift registers
+#define HUB75_LAT 12  // Latch - transfers shift register data to output
+#define HUB75_OE  13  // Output Enable - controls when pixels are displayed
 
-#define HUB75_R1 6
-#define HUB75_G1 7
-#define HUB75_B1 8
-#define HUB75_R2 9
-#define HUB75_G2 10
-#define HUB75_B2 11
+// Color Data Pins (6-bit RGB: 2 bits each for R, G, B on two rows)
+// Top half of matrix (Row 0-31)
+#define HUB75_R1  0   // Red channel, top half
+#define HUB75_G1  1   // Green channel, top half
+#define HUB75_B1  2   // Blue channel, top half
+
+// Bottom half of matrix (Row 32-63)
+#define HUB75_R2  3   // Red channel, bottom half
+#define HUB75_G2  4   // Green channel, bottom half
+#define HUB75_B2  5   // Blue channel, bottom half
+
+// ============================================================================
+// TROUBLESHOOTING PIN ISSUES
+// ============================================================================
+// If the matrix does not display correctly:
+// 1. Verify these pins match the Waveshare documentation for your specific board
+// 2. Check physical wiring matches the HUB75 connector pinout
+// 3. Ensure no pin conflicts with other components (USB, power, LEDs, etc.)
+// 4. Test with a known working pinout first
+// 5. If changing pins, update ALL defines above to match your wiring
+// ============================================================================
 
 static uint8_t HUB75_RGB_PINS[] = {
-  HUB75_R1, HUB75_G1, HUB75_B1, HUB75_R2, HUB75_G2, HUB75_B2
+  HUB75_R1,
+  HUB75_G1,
+  HUB75_B1,
+  HUB75_R2,
+  HUB75_G2,
+  HUB75_B2
 };
 
 #endif
